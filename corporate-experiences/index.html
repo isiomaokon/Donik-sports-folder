@@ -43,11 +43,18 @@ body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--w
 }
 @media (max-width: 900px) {
   nav {
-  padding: 0 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  nav > a:first-child {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 
   .menu-toggle {
     display: block;
@@ -59,7 +66,9 @@ body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--w
     z-index: 101;
   }
 
-  .nav-links { display: none; }
+  .nav-links {
+    display: none;
+  }
 
   .nav-links.active {
     display: flex;
@@ -75,8 +84,18 @@ body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--w
     border-top: 1px solid rgba(255,255,255,0.1);
   }
 
-  .footer-grid { grid-template-columns: 1fr; }
-  footer { padding: 56px 28px 40px; }
+  .nav-cta {
+    display: block;
+    margin-left: auto;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    padding: 56px 28px 40px;
+  }
 }
 </style>
 <link rel="stylesheet" href="/corporate-experiences/assets/section.css">
