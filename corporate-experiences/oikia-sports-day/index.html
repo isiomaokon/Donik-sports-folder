@@ -38,7 +38,72 @@ body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--w
   .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.18); }
   .footer-ig { font-size: 12px; color: rgba(255,255,255,0.18); text-decoration: none; letter-spacing: 0.1em; transition: color 0.2s; }
   .footer-ig:hover { color: var(--red); }
-@media (max-width: 900px) { nav { padding: 0 20px; } .nav-links { display: none; } .footer-grid { grid-template-columns: 1fr; } footer { padding: 56px 28px 40px; } }
+@media (max-width: 900px) {
+  nav {
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  nav > a:first-child {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    display: flex;
+    justify-content: center;
+  }
+
+  nav > a:first-child img {
+    height: 34px !important;
+    width: auto;
+  }
+
+  .menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 101;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: #0a0a0a;
+    padding: 24px 20px;
+    gap: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .nav-cta {
+    display: block;
+    margin-left: auto;
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    padding: 56px 28px 40px;
+  }
+}
 </style>
 <link rel="stylesheet" href="/corporate-experiences/assets/section.css">
 <link rel="icon" type="image/jpeg" href="/corporate-experiences/assets/logo.jpg">
@@ -46,6 +111,9 @@ body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--w
 <body>
 <nav>
   <a href="/"><img src="/corporate-experiences/assets/logo.jpg" alt="Donik Sports Academy" style="height:44px;width:auto;object-fit:contain;"></a>
+ <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+  ☰
+</button>
   <ul class="nav-links">
     <li><a href="/#about">About</a></li>
     <li><a href="/#teams">Teams</a></li>
@@ -103,5 +171,25 @@ body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--w
 </footer>
 
 <script src="/corporate-experiences/assets/section.js"></script>
+<script>
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navLinks = document.querySelector('.nav-links');
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('active');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+  }
+</script>
 </body>
 </html>
