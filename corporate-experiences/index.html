@@ -265,6 +265,7 @@ body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--w
   </div>
 </section>
 
+
 <section class="cx-play" id="cx-playbook">
   <header><h2>Pick your kind of play.</h2><p class="cx-lead">Some teams love a little competition. Others just want to have a good time. We’ll help you find the right mix.</p></header>
   <ul aria-label="Activities"><li><button type="button" data-a="football" aria-pressed="true">Football</button></li><li><button type="button" data-a="tug" aria-pressed="false">Tug of war</button></li><li><button type="button" data-a="sack" aria-pressed="false">Sack races</button></li><li><button type="button" data-a="egg" aria-pressed="false">Egg races</button></li></ul>
@@ -283,30 +284,64 @@ body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--w
 
 <section class="cx-faq"><h2>Frequently asked questions</h2><div><details><summary>Do participants need to be physically fit?</summary><div><p>No. We choose team bonding games that get everyone involved, whatever their fitness level. Anyone who would rather cheer or keep score can do that instead.</p></div></details><details><summary>Can you organise indoor and outdoor experiences?</summary><div><p>Yes, both. Pick one on the form, or choose “Open to suggestions” and we’ll recommend what suits your group.</p></div></details><details><summary>Can activities be customised for our company?</summary><div><p>Yes. Tell us who is coming and what the day is for, and we’ll recommend activities around that.</p></div></details><details><summary>How much does a team bonding experience cost?</summary><div><p>It depends on your numbers, the activities and where you want to hold it. Give us a budget on the form and we’ll plan with it in mind.</p></div></details><details><summary>Can you organise experiences for large teams?</summary><div><p>Tell us how many people you expect and we’ll come back with a plan that fits.</p></div></details><details><summary>How far in advance should we book?</summary><div><p>As early as you can, especially for December. If your date is close, ask anyway.</p></div></details><details><summary>Can you help us choose a venue?</summary><div><p>Tell us on the form if you still need one, and we’ll talk through the options with you.</p></div></details></div></section>
 
+
 <section class="cx-enq" id="cx-enquire">
-  <figure><img src="/corporate-experiences/assets/img/outdoor-relay-race.jpeg" width="3960" height="2640" alt="An athlete running on an outdoor track during a sports event" loading="lazy" decoding="async"></figure>
-  <header><h2>Let’s get your team out of the office.</h2><p class="cx-lead">Tell us a little about your team, your budget and what you have in mind. We’ll take it from there.</p></header>
-  
-<form id="cx-form" class="cx-form" novalidate data-endpoint="" data-whatsapp="2349034052378" data-email="doniksports@gmail.com">
-  <fieldset><legend>Your details</legend>
-    <div class="cx-f "><label for="cx-name">Full name</label><input id="cx-name" name="name" aria-describedby="cx-name-e" autocomplete="name" required data-m="Add your name so we know who to reply to."><p class="cx-err" id="cx-name-e" hidden></p></div>
-    <div class="cx-f "><label for="cx-company">Company or organisation</label><input id="cx-company" name="company" aria-describedby="cx-company-e" autocomplete="organization" required data-m="Add your company or organisation."><p class="cx-err" id="cx-company-e" hidden></p></div>
-    <div class="cx-f "><label for="cx-email">Work email</label><input id="cx-email" name="email" aria-describedby="cx-email-e" type="email" autocomplete="email" required data-m="Add an email address we can reply to, like name@company.com."><p class="cx-err" id="cx-email-e" hidden></p></div>
-    <div class="cx-f "><label for="cx-phone">Phone number (optional)</label><input id="cx-phone" name="phone" aria-describedby="cx-phone-e" type="tel" autocomplete="tel"><p class="cx-err" id="cx-phone-e" hidden></p></div>
-  </fieldset>
-  <fieldset><legend>Your team and the day</legend>
-    <div class="cx-f cx-half"><label for="cx-people">Number of participants</label><input id="cx-people" name="participants" aria-describedby="cx-people-h cx-people-e" inputmode="numeric" pattern="[0-9 ,+\-–]*" required data-m="Add a rough number, like 40."><small id="cx-people-h">A guess is fine.</small><p class="cx-err" id="cx-people-e" hidden></p></div>
-    <div class="cx-f cx-half"><label for="cx-date">Preferred event date (optional)</label><input id="cx-date" name="date" aria-describedby="cx-date-e" type="date"><p class="cx-err" id="cx-date-e" hidden></p></div>
-    <div class="cx-f "><label for="cx-type">Type of experience</label><select id="cx-type" name="type"><option>Not sure yet</option><option data-id="sports-days">Corporate sports days</option><option data-id="team-bonding">Team bonding</option><option data-id="retreats">Corporate retreats</option><option data-id="fun-days">Company fun days</option><option data-id="wellness">Wellness experiences</option><option data-id="something-different">Something different</option></select><p class="cx-err" id="cx-type-e" hidden></p></div>
-    <fieldset class="cx-f cx-seg"><legend>Indoor or outdoor?</legend><div><label><input type="radio" id="cx-in" name="setting" value="Indoor"><span>Indoor</span></label><label><input type="radio" id="cx-out" name="setting" value="Outdoor"><span>Outdoor</span></label><label><input type="radio" id="cx-open" name="setting" value="Open to suggestions" checked><span>Open to suggestions</span></label></div></fieldset>
-    <div class="cx-f "><label for="cx-budget">Estimated budget (optional)</label><input id="cx-budget" name="budget" aria-describedby="cx-budget-h cx-budget-e" ><small id="cx-budget-h">A rough figure helps us plan something realistic.</small><p class="cx-err" id="cx-budget-e" hidden></p></div>
-    <div class="cx-f "><label for="cx-more">Additional requirements (optional)</label><textarea id="cx-more" name="requirements" rows="4"></textarea><p class="cx-err" id="cx-more-e" hidden></p></div>
-    <p class="cx-picked" id="cx-picked" hidden></p>
-    <div><button class="cx-btn" type="submit">Review and send</button></div>
-  </fieldset>
-</form>
-<div class="cx-done" id="cx-done" tabindex="-1" hidden></div>
+  <figure>
+    <img src="/corporate-experiences/assets/img/outdoor-relay-race.jpeg"
+      width="3960"
+      height="2640"
+      alt="An athlete running on an outdoor track during a sports event"
+      loading="lazy"
+      decoding="async">
+  </figure>
+
+  <header>
+    <h2>Let’s get your team out of the office.</h2>
+    <p class="cx-lead">Tell us a little about your team, your budget and what you have in mind. We’ll take it from there.</p>
+  </header>
+
+  <div class="cx-tally">
+    <iframe
+      data-tally-src="https://tally.so/embed/6DxMVN?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+      loading="lazy"
+      width="100%"
+      height="1716"
+      frameborder="0"
+      marginheight="0"
+      marginwidth="0"
+      title="Donik Sports | Corporate Experiences Enquiry">
+    </iframe>
+  </div>
+
+  <script>
+    (function () {
+      var d = document;
+      var w = "https://tally.so/widgets/embed.js";
+
+      function loadTally() {
+        if (typeof Tally !== "undefined") {
+          Tally.loadEmbeds();
+        } else {
+          d.querySelectorAll('iframe[data-tally-src]:not([src])')
+            .forEach(function (e) {
+              e.src = e.dataset.tallySrc;
+            });
+        }
+      }
+
+      if (typeof Tally !== "undefined") {
+        loadTally();
+      } else if (!d.querySelector('script[src="' + w + '"]')) {
+        var s = d.createElement("script");
+        s.src = w;
+        s.onload = loadTally;
+        s.onerror = loadTally;
+        d.body.appendChild(s);
+      }
+    })();
+  </script>
 </section>
+
 </div></main>
 <footer>
   <div class="footer-grid">
